@@ -1,0 +1,8 @@
+event_type resource_name resource_id timestamp
+
+search "vm-eu"
+range_query time 10000 20000
+search "db" AND time BETWEEN 5000 10000
+search "vm" version=2
+load ./logs/
+insert "event_type resource_name resource_id timestamp"
